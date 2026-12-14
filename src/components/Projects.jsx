@@ -5,22 +5,14 @@ export default function Projects({ showHeader = false }) {
   const projectsData = [
     {
       id: '01',
-      title: 'BUTTER & BEYOND',
-      subtitle: 'UI DESIGN | KIOSK DESIGN',
-      image: '/butter-and-beyond.png',
-      link: '/work/butterandbeyond',
-      isBlank: false
+      title: 'STAY TUNED',
+      subtitle: 'NEW CASE STUDY',
+      image: '',
+      link: '/work',
+      isBlank: true
     },
     {
       id: '02',
-      title: 'URBANKART',
-      subtitle: 'RETAIL DASHBOARD DESIGN',
-      image: '/urbankart.png',
-      link: '/work/urbankart',
-      isBlank: false
-    },
-    {
-      id: '03',
       title: 'GROCERIA',
       subtitle: 'UI/UX | APP DESIGN',
       image: '/groceria.png',
@@ -28,12 +20,20 @@ export default function Projects({ showHeader = false }) {
       isBlank: false
     },
     {
+      id: '03',
+      title: 'URBANKART',
+      subtitle: 'RETAIL DASHBOARD DESIGN',
+      image: '/urbankart.png',
+      link: '/work/urbankart',
+      isBlank: false
+    },
+    {
       id: '04',
-      title: 'STAY TUNED',
-      subtitle: 'NEW CASE STUDY',
-      image: '',
-      link: '/work',
-      isBlank: true
+      title: 'BUTTER & BEYOND',
+      subtitle: 'UI DESIGN | KIOSK DESIGN',
+      image: '/butter-and-beyond.png',
+      link: '/work/butterandbeyond',
+      isBlank: false
     }
   ]
 
