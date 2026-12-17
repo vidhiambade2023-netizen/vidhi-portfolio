@@ -31,8 +31,8 @@ export default function AboutHero() {
           </a>
 
           <a
-            href="/resume.pdf"
-            download="Vidhi_Ambade_Resume.pdf"
+            href="/Vidhi-Ambade-Resume.pdf"
+            download="Resume - Vidhi Ambade.pdf"
             className="about-hero-download-btn"
             title="Download Resume"
             aria-label="Download Resume"
