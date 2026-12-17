@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vidhi-portfolio-ivory.vercel.app/sitemap.xml
+Sitemap: https://vidhi-uxdesign.vercel.app/sitemap.xml

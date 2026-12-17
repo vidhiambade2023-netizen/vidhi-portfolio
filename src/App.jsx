@@ -11,7 +11,7 @@ import Groceria from './pages/Groceria'
 import CustomCursor from './components/CustomCursor'
 import './App.css'
 
-const SITE_URL = 'https://vidhi-portfolio-ivory.vercel.app'
+const SITE_URL = 'https://vidhi-uxdesign.vercel.app'
 
 const ROUTE_META = {
   '/': {
