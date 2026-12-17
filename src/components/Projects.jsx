@@ -5,11 +5,11 @@ export default function Projects({ showHeader = false }) {
   const projectsData = [
     {
       id: '01',
-      title: 'STAY TUNED',
-      subtitle: 'NEW CASE STUDY',
-      image: '',
-      link: '/work',
-      isBlank: true
+      title: 'MY VAULT',
+      subtitle: 'UI/UX | DASHBOARD DESIGN',
+      image: '/my-vault.jpg',
+      link: '/work/myvault',
+      isBlank: false
     },
     {
       id: '02',
