@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -6,10 +6,41 @@ import './MyVault.css'
 
 export default function MyVault() {
   const [activeSection, setActiveSection] = useState('01')
+  const [activeCard, setActiveCard] = useState(0)
+  const [isShuffling, setIsShuffling] = useState(false)
+  const [isDeckPaused, setIsDeckPaused] = useState(false)
+  const shuffleTimerRef = useRef(null)
+
+  const deckImages = [
+    { src: '/mv_assets/deck/deck_1.jpg', alt: 'Digital continuity interface and encrypted wall', pos: 'center' },
+    { src: '/mv_assets/deck/deck_2.jpg', alt: 'User reviewing digital footprint and account data on mobile', pos: 'center' },
+    { src: '/mv_assets/deck/deck_3.png', alt: 'Digital security and access control selector', pos: '45% center' },
+    { src: '/mv_assets/deck/deck_4.jpg', alt: 'Digital identity and personal data privacy portrait', pos: 'center 25%' },
+  ]
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+
+  const triggerShuffle = () => {
+    if (isShuffling) return
+    setIsShuffling(true)
+    shuffleTimerRef.current = setTimeout(() => {
+      setActiveCard((prev) => (prev + 1) % deckImages.length)
+      setIsShuffling(false)
+    }, 360)
+  }
+
+  useEffect(() => {
+    if (isDeckPaused) return
+    const interval = setInterval(() => {
+      triggerShuffle()
+    }, 2600)
+    return () => {
+      clearInterval(interval)
+      if (shuffleTimerRef.current) clearTimeout(shuffleTimerRef.current)
+    }
+  }, [isDeckPaused, isShuffling])
 
   const scrollToSection = (id, num) => {
     setActiveSection(num)
@@ -64,20 +95,56 @@ export default function MyVault() {
               My <span className="highlight-maroon">Vault</span>
             </h1>
 
-            {/* Table of Contents Index Menu */}
-            <div className="mv-index-menu-wrapper">
-              <div className="mv-index-menu-line" />
-              <div className="mv-index-menu">
-                {sectionsList.map((sec) => (
-                  <button
-                    key={sec.num}
-                    className={`mv-index-item ${activeSection === sec.num ? 'active' : ''}`}
-                    onClick={() => scrollToSection(sec.id, sec.num)}
-                  >
-                    <span className="mv-index-title">{sec.title}</span>
-                    <span className="mv-index-num">{sec.num}</span>
-                  </button>
-                ))}
+            <div className="mv-cover-split">
+              {/* Left Side: Autoplaying Hand-Shuffled Photo Deck */}
+              <div className="mv-cover-deck-col">
+                <div
+                  className="mv-photo-deck"
+                  onMouseEnter={() => setIsDeckPaused(true)}
+                  onMouseLeave={() => setIsDeckPaused(false)}
+                  onClick={triggerShuffle}
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Shuffle My Vault continuity and privacy photos"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      triggerShuffle()
+                    }
+                  }}
+                >
+                  {deckImages.map((img, idx) => {
+                    const pos = (idx - activeCard + deckImages.length) % deckImages.length
+                    const stateClass = isShuffling && pos === 0 ? 'is-shuffling-out' : `slot-${pos}`
+                    return (
+                      <div key={img.src} className={`mv-deck-card ${stateClass}`}>
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          className="mv-deck-img"
+                          style={{ objectPosition: img.pos }}
+                        />
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Right Side: Table of Contents Index Menu */}
+              <div className="mv-index-menu-wrapper">
+                <div className="mv-index-menu-line" />
+                <div className="mv-index-menu">
+                  {sectionsList.map((sec) => (
+                    <button
+                      key={sec.num}
+                      className={`mv-index-item ${activeSection === sec.num ? 'active' : ''}`}
+                      onClick={() => scrollToSection(sec.id, sec.num)}
+                    >
+                      <span className="mv-index-title">{sec.title}</span>
+                      <span className="mv-index-num">{sec.num}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

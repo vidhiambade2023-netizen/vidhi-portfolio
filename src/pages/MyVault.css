@@ -71,15 +71,103 @@
   text-transform: none;
 }
 
+/* Split layout below title: Left Photo Deck + Right Index Menu */
+.mv-cover-split {
+  display: grid;
+  grid-template-columns: 0.42fr 0.58fr;
+  gap: 3rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.mv-cover-deck-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.mv-photo-deck {
+  position: relative;
+  width: 300px;
+  aspect-ratio: 2 / 3;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mv-deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #141315;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.72);
+  transform-origin: center bottom;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.46s ease,
+              filter 0.46s ease,
+              border-color 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.mv-deck-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Resting fanned hand-held card stack positions */
+.mv-deck-card.slot-0 {
+  z-index: 4;
+  transform: translate3d(0, 0, 0) rotate(-1.5deg) scale(1);
+  opacity: 1;
+  filter: brightness(1);
+}
+
+.mv-deck-card.slot-1 {
+  z-index: 3;
+  transform: translate3d(16px, 8px, 0) rotate(3.5deg) scale(0.96);
+  opacity: 0.92;
+  filter: brightness(0.84);
+}
+
+.mv-deck-card.slot-2 {
+  z-index: 2;
+  transform: translate3d(-14px, 14px, 0) rotate(-4.5deg) scale(0.92);
+  opacity: 0.84;
+  filter: brightness(0.72);
+}
+
+.mv-deck-card.slot-3 {
+  z-index: 1;
+  transform: translate3d(8px, 20px, 0) rotate(5deg) scale(0.88);
+  opacity: 0.74;
+  filter: brightness(0.6);
+}
+
+/* Front card lifts and slides out as if shuffled to the back */
+.mv-deck-card.is-shuffling-out {
+  z-index: 6;
+  transform: translate3d(-44%, -18px, 0) rotate(-11deg) scale(0.95);
+  opacity: 0.94;
+  filter: brightness(1.02);
+  transition: transform 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.36s ease;
+}
+
+.mv-photo-deck:hover .mv-deck-card.slot-0 {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
 /* Table of Contents Index Menu */
 .mv-index-menu-wrapper {
-  align-self: flex-end;
-  width: 58%;
+  width: 100%;
   max-width: 600px;
   margin-left: auto;
   display: flex;
   flex-direction: column;
-  margin-top: 0.75rem;
 }
 
 .mv-index-menu-line {
@@ -816,6 +904,11 @@
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
+  .mv-cover-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
   .mv-index-menu-wrapper {
     width: 100%;
     max-width: 100%;
@@ -852,6 +945,10 @@
 
   .mv-hero-banner-horizontal {
     height: 240px;
+  }
+
+  .mv-photo-deck {
+    width: 240px;
   }
 
   .mv-meta-grid,
