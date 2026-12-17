@@ -5,6 +5,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import ButterAndBeyond from './pages/ButterAndBeyond'
 import UrbanKart from './pages/UrbanKart'
+import MyVault from './pages/MyVault'
 import CustomCursor from './components/CustomCursor'
 import './App.css'
 
@@ -15,6 +16,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/work/myvault" element={<MyVault />} />
         <Route path="/work/butterandbeyond" element={<ButterAndBeyond />} />
         <Route path="/work/urbankart" element={<UrbanKart />} />
         <Route path="/about" element={<About />} />
