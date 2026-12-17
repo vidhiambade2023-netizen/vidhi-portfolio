@@ -10,7 +10,7 @@ export default function Hero() {
         <h1 className="hero-headline">
           I’m <span className="serif-italic">Vidhi</span>
           <span className="hero-frame-rect">
-            <img src="/vidhi.jpg" alt="Vidhi portrait" className="hero-frame-img" />
+            <img src="/vidhi.jpg" alt="Vidhi Ambade — UI/UX & Interaction Designer" className="hero-frame-img" />
           </span>,
           <br />
           a <span className="maroon-text">UX</span>
