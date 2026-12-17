@@ -17,44 +17,78 @@
   align-items: center;
 }
 
-/* Left Photo Frame Slot */
+/* Left Polaroid Photo Frame */
 .about-frame-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.about-photo-frame {
+.about-polaroid-frame {
   width: 100%;
-  max-width: 360px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-  border: 2px dashed rgba(255, 255, 255, 0.2);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.03);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.3s ease;
-  position: relative;
-}
-
-.about-photo-frame:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: scale(1.02);
-}
-
-.about-photo-placeholder {
+  max-width: 340px;
+  padding: 18px 18px 0 18px;
+  background: linear-gradient(180deg, #f7f6f2 0%, #efeeea 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  color: #71717a;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  position: relative;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.about-polaroid-frame:hover {
+  animation: polaroidTiltShake 1s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes polaroidTiltShake {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  15% {
+    transform: rotate(-4.5deg) translateY(-4px) scale(1.02);
+  }
+  35% {
+    transform: rotate(4deg) translateY(-4px) scale(1.02);
+  }
+  55% {
+    transform: rotate(-2.5deg) translateY(-2px) scale(1.015);
+  }
+  75% {
+    transform: rotate(1.5deg) translateY(-1px) scale(1.008);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0) scale(1);
+  }
+}
+
+.about-polaroid-photo-box {
+  width: 100%;
+  aspect-ratio: 4 / 4.85;
+  background-color: #0b0b0c;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.about-polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 45%;
+  display: block;
+}
+
+.about-polaroid-chin {
+  width: 100%;
+  height: 70px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0.025) 100%);
 }
 
 /* Right Content */
@@ -153,7 +187,12 @@
     align-items: center;
   }
 
-  .about-photo-frame {
+  .about-polaroid-frame {
     max-width: 280px;
+    padding: 14px 14px 0 14px;
+  }
+
+  .about-polaroid-chin {
+    height: 58px;
   }
 }

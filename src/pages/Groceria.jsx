@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -6,10 +6,41 @@ import './Groceria.css'
 
 export default function Groceria() {
   const [activeSection, setActiveSection] = useState('01')
+  const [activeCard, setActiveCard] = useState(0)
+  const [isShuffling, setIsShuffling] = useState(false)
+  const [isDeckPaused, setIsDeckPaused] = useState(false)
+  const shuffleTimerRef = useRef(null)
+
+  const deckImages = [
+    { src: '/gr_assets/deck/deck_1.jpg', alt: 'Fresh grocery store fruit aisle' },
+    { src: '/gr_assets/deck/deck_2.jpg', alt: 'Shopper comparing packaged groceries on shelf' },
+    { src: '/gr_assets/deck/deck_3.jpg', alt: 'Organizing fresh lemons and pantry jars in basket' },
+    { src: '/gr_assets/deck/deck_4.jpg', alt: 'Shopper picking grocery item with red basket' },
+  ]
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+
+  const triggerShuffle = () => {
+    if (isShuffling) return
+    setIsShuffling(true)
+    shuffleTimerRef.current = setTimeout(() => {
+      setActiveCard((prev) => (prev + 1) % deckImages.length)
+      setIsShuffling(false)
+    }, 360)
+  }
+
+  useEffect(() => {
+    if (isDeckPaused) return
+    const interval = setInterval(() => {
+      triggerShuffle()
+    }, 2600)
+    return () => {
+      clearInterval(interval)
+      if (shuffleTimerRef.current) clearTimeout(shuffleTimerRef.current)
+    }
+  }, [isDeckPaused, isShuffling])
 
   const scrollToSection = (id, num) => {
     setActiveSection(num)
@@ -66,20 +97,51 @@ export default function Groceria() {
               Gro<span className="highlight-maroon">ceria</span>
             </h1>
 
-            {/* Table of Contents Index Menu */}
-            <div className="gr-index-menu-wrapper">
-              <div className="gr-index-menu-line" />
-              <div className="gr-index-menu">
-                {sectionsList.map((sec) => (
-                  <button
-                    key={sec.num}
-                    className={`gr-index-item ${activeSection === sec.num ? 'active' : ''}`}
-                    onClick={() => scrollToSection(sec.id, sec.num)}
-                  >
-                    <span className="gr-index-title">{sec.title}</span>
-                    <span className="gr-index-num">{sec.num}</span>
-                  </button>
-                ))}
+            <div className="gr-cover-split">
+              {/* Left Side: Autoplaying Hand-Shuffled Photo Deck */}
+              <div className="gr-cover-deck-col">
+                <div
+                  className="gr-photo-deck"
+                  onMouseEnter={() => setIsDeckPaused(true)}
+                  onMouseLeave={() => setIsDeckPaused(false)}
+                  onClick={triggerShuffle}
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Shuffle Groceria context photos"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      triggerShuffle()
+                    }
+                  }}
+                >
+                  {deckImages.map((img, idx) => {
+                    const pos = (idx - activeCard + deckImages.length) % deckImages.length
+                    const stateClass = isShuffling && pos === 0 ? 'is-shuffling-out' : `slot-${pos}`
+                    return (
+                      <div key={img.src} className={`gr-deck-card ${stateClass}`}>
+                        <img src={img.src} alt={img.alt} className="gr-deck-img" />
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Right Side: Table of Contents Index Menu */}
+              <div className="gr-index-menu-wrapper">
+                <div className="gr-index-menu-line" />
+                <div className="gr-index-menu">
+                  {sectionsList.map((sec) => (
+                    <button
+                      key={sec.num}
+                      className={`gr-index-item ${activeSection === sec.num ? 'active' : ''}`}
+                      onClick={() => scrollToSection(sec.id, sec.num)}
+                    >
+                      <span className="gr-index-title">{sec.title}</span>
+                      <span className="gr-index-num">{sec.num}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

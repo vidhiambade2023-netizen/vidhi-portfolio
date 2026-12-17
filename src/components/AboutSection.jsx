@@ -6,16 +6,17 @@ export default function AboutSection() {
   return (
     <section className="about-section">
       <div className="about-container">
-        {/* Left Side: Empty Circular Photo Frame Slot */}
+        {/* Left Side: Polaroid Photo Frame */}
         <div className="about-frame-wrapper">
-          <div className="about-photo-frame">
-            <div className="about-photo-placeholder">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-              <span>Photo Slot</span>
+          <div className="about-polaroid-frame">
+            <div className="about-polaroid-photo-box">
+              <img
+                src="/about-polaroid.jpg"
+                alt="Vidhi Ambade"
+                className="about-polaroid-img"
+              />
             </div>
+            <div className="about-polaroid-chin" aria-hidden="true" />
           </div>
         </div>
 

@@ -50,15 +50,13 @@ export default function AboutDetailsSection() {
 
           {/* Photo + Intro Grid */}
           <div className="about-photo-intro-grid">
-            {/* Empty Frame for Photo */}
+            {/* Photo Frame */}
             <div className="about-photo-frame">
-              <div className="about-photo-placeholder">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-                <span>Add Photo Here</span>
-              </div>
+              <img
+                src="/about-polaroid.jpg"
+                alt="Vidhi Ambade"
+                className="about-details-photo"
+              />
             </div>
 
             {/* Intro text beside photo */}

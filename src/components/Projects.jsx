@@ -15,7 +15,7 @@ export default function Projects({ showHeader = false }) {
       id: '02',
       title: 'GROCERIA',
       subtitle: 'UI/UX | APP DESIGN',
-      image: '/groceria.png',
+      image: '/groceria-hd.jpg',
       link: '/work/groceria',
       isBlank: false
     },
@@ -23,7 +23,7 @@ export default function Projects({ showHeader = false }) {
       id: '03',
       title: 'URBANKART',
       subtitle: 'RETAIL DASHBOARD DESIGN',
-      image: '/urbankart.png',
+      image: '/urbankart-hd.jpg',
       link: '/work/urbankart',
       isBlank: false
     },
@@ -31,7 +31,7 @@ export default function Projects({ showHeader = false }) {
       id: '04',
       title: 'BUTTER & BEYOND',
       subtitle: 'UI DESIGN | KIOSK DESIGN',
-      image: '/butter-and-beyond.png',
+      image: '/butter-and-beyond-hd.jpg',
       link: '/work/butterandbeyond',
       isBlank: false
     }
